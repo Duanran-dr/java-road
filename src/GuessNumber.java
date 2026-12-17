@@ -40,12 +40,3 @@ public class GuessNumber {
         scanner.close();//关闭scanner对象
     }
 }
-
-
-class test {
-    public static void main(String[] args) {
-        System.out.println("hello world");
-
-    }
-
-}

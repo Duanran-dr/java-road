@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class Study {
     public static void main(String[] args) {
 
@@ -134,6 +136,8 @@ class ArithmeticOperator{
         i++;//自增，等价于 i = i + 1；
         ++i;//自增，等价于 i = i + 1；
         System.out.println("i=" + i);//12
+        System.out.println(i++ + i);//(1)temp=i(2)i=i+1(3)第二个i变成了13，第一个i还是12,结果是25
+        System.out.println(i++ + ++i);//28 13+15=28
         /*
         作为表达式使用(需要注意)
         前++:++i先自增后赋值
@@ -149,6 +153,7 @@ class ArithmeticOperator{
 }
 
 class ArithmeticOperatorExercise{
+
     public static void main(String[] args){
         int i = 1;
         i = i++;//规则使用临时变量（1）temp = i，（2）i=i+1，（3）i=temp，所以i=1
@@ -159,4 +164,107 @@ class ArithmeticOperatorExercise{
         //本质是先将j自增后再创建了2的内存，最后将2的内存赋给j
         System.out.println(j);
     }
+}
+
+class AssignOperator{
+    //赋值运算符的使用，包含复合赋值运算符的使用
+    public static void main(String[] args){
+        int a = 10;
+        a += 4;//a = a + 4  a=14
+        System.out.println(a);//输出14
+        a /= 3;//a = a / 3  a=4
+        System.out.println(a);//输出4
+
+        //复合赋值运算符会进行类型转换
+        byte b = 10;
+        b += 4;//实际上等价于b = (byte)(b + 4);
+        b++;//也会进行强制类型转换，实质上是b = (byte)(b + 1);
+        //这里需要特别注意，如果写成b = b + 4的话，就会报错，
+        //因为b + 4的类型是int，而b是byte，不能直接赋值
+        System.out.println(b);
+    }
+}
+
+class TernaryOperator{
+    public static void main(String[] args){
+        //三元运算符的使用
+        //解读：
+        //1.a>b，结果是false
+        //2.b--，先返回b的值，然后再b-1
+        //3.返回的结果是20
+        int a = 10;
+        int b = 20;
+        int result = a > b ? a++ : b--;//这里有一个细节,b先进行赋值，再自减
+        System.out.println("max=" + result);//所以result=20
+        System.out.println("a=" + a + ",b=" + b);//a=10,b=19
+        //如果是a < b,那么结果是10，a=11,b=20
+    }
+}
+
+class TernaryOperatorDetail{
+    public static void main(String[] args){
+        //三元运算符的细节
+        //表达式1和表达式2要为可以赋给接收变量的类型(或可以自动转换)
+        int a = 10;
+        int b = 4;
+        int res = a > b ? a : b;//int res = a > b ? 1.1 : 3.4; //错误
+        System.out.println(res);
+        //三元运算符可以转成if--else 语句
+        //下面做一个小练习，主要功能是找出三个数中的最大值
+        int n1 = 10;
+        int n2 = 20;
+        int n3 = 30;
+        int max1 = n1 > n2 ? n1 : n2;
+        int max = max1 > n3 ? max1 : n3;
+        System.out.println("max=" + max);//后面可以用更好的方法，比如排序
+    }
+}
+
+class Input{
+    public static void main(String[] args){
+        //要求：从控制台接收用户输入 姓名 年龄 薪水
+        //解读：
+        //1.导入Scanner类所在的包
+        //2.创建Scanner对象 用new创建一个对象
+        //3.用Scanner相关的方法接收用户输入
+        Scanner myScanner = new Scanner(System.in);//创建一个Scanner对象
+        System.out.println("请输入姓名：");
+        String name = myScanner.next();
+        System.out.println("请输入年龄：");
+        int age = myScanner.nextInt();
+        System.out.println("请输入薪水：");
+        double salary = myScanner.nextDouble();
+        System.out.println("人的信息如下：");
+        System.out.println("姓名=" + name + " 年龄=" + age + " 薪水=" + salary);
+    }
+}
+
+class BitOperator{
+    public static void main(String[] args){
+        //位运算符的计算使用
+        //2&3 ~-2 ~2 2|3 2^3各自等于多少，分别输出结果
+        //1.2的原码 00000000 00000000 00000000 00000010
+        //2.3的原码 00000000 00000000 00000000 00000011
+        //3.2和3都是正整数，所以原码和补码是相同的，他们三码合一
+        //计算器计算是通过补码来计算的，所以2&3的补码是00000000 00000000 00000000 00000010
+        //运算结果符号位为0，所以结果为正数，三码合一，结果原码为
+        //00000000 00000000 00000000 00000010 结果为2
+        System.out.println(2&3);//2
+        // -2的原码是 10000000 00000000 00000000 00000010
+        // -2的反码是 11111111 11111111 11111111 11111101
+        // -2的补码是 11111111 11111111 11111111 11111110
+        //取反之后的补码是 00000000 00000000 00000000 00000001
+        //因为符号位为0，是一个正数，所以结果为1
+        System.out.println(~-2);//1
+        // 2的原码是 00000000 00000000 00000000 00000010
+        // 2的补码和原码一样 00000000 00000000 00000000 00000010
+        //取反之后的补码是 11111111 11111111 11111111 11111101
+        //符号位是1，所以是负数，他的反码是 11111111 11111111 11111111 11111100
+        //所以结果的原码是 10000000 00000000 00000000 00000011 结果为-3
+        System.out.println(~2);//-3，这里初次计算错误，原因在反码求原码的时候将符号位也变换了
+        System.out.println(2|3);//3
+        System.out.println(2^3);//1
+
+    }
+
 }

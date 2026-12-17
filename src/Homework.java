@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class Homework {
         public static void main(String[] args){
 
@@ -61,5 +63,95 @@ class Homework20261214{
         double f = 234.5;
         double c = 5.0 / 9 * (f - 100);//这是一个坑，必须要是5.0，考虑数学公式和Java语言的特性
         System.out.println("华氏温度" + f + "对应的摄氏温度是" + c);
+    }
+}
+
+class Homework20261217{
+    public static void main(String[] args){
+        //需求：
+        //输入保国同志的芝麻信用分:
+        //如果:
+        //1.信用分为100分时，输出信用极好;
+        //2.信用分为(80，99]时，输出 信用优秀;
+        //3.信用分为[60,80]时，输出 信用一般;
+        //4.其它情况，输出信用不及格
+        //5.请从键盘输入保国的芝麻信用分，并加以判断
+        Scanner myScanner = new Scanner(System.in);
+        System.out.println("请输入一个信用分(1-100)：");
+        //思考：如果输入的不是数字，会发生什么错误，加入输入一个hello
+        //这里后面可以用异常处理机制搞定
+        double creditScore = myScanner.nextDouble();//注：用double会存在边界隐患，99.5会调入不及格这个区间
+        if(creditScore <= 100 || creditScore >= 1) {
+            if (creditScore == 100) {
+                System.out.println("信用极好");
+            } else if (creditScore > 80 && creditScore <= 99) {
+                System.out.println("信用优秀");
+            } else if (creditScore >= 60 && creditScore <= 80) {
+                System.out.println("信用一般");
+            } else {
+                System.out.println("信用不及格");
+            }
+        }else{
+            System.out.println("输入的信用分有误");
+        }
+    }
+}
+
+class Homework20261217a{
+    public static void main(String[] args){
+        //参加歌手比赛，如果初赛成绩大于8.0进入决赛，否则提示淘汰。
+        //并且根据性别提示进入男子组或女子组。
+        //输入成绩和性别，进行判断和输出信息。
+        Scanner myScanner = new Scanner(System.in);
+        System.out.println("请输入该歌手成绩：");
+        double score = myScanner.nextDouble();
+        System.out.println("请输入该歌手性别：");
+        char gender = myScanner.next().charAt(0);//先获取一个字符串，再取第一个数
+        if(gender != '男' && gender != '女') {
+            System.out.println("输入性别有误，请重新输入男或者女");
+        }else {
+            if (score > 8.0) {
+                if (gender == '男') {
+                    System.out.println("进入男子组决赛");
+                } else {
+                    System.out.println("进入女子组决赛");
+                }
+            } else {
+                System.out.println("对不起，你被淘汰了");
+            }
+        }
+    }
+}//这个代码是直接完整的输入成绩和性别再进行判断
+ //如果先判断成绩，如果不进入决赛那么直接淘汰会不会好一点
+
+class Homework20261217b{
+    public static void main(String[] args){
+        //出票系统:根据淡旺季的月份和年龄，打印票价
+        //4-10为旺季，成人18-60票价60，儿童<18,票价半价，老人>60，票价1/3；
+        //淡季，成人40，其他20
+        Scanner myScanner = new Scanner(System.in);
+        System.out.println("请输入月份：");
+        int month = myScanner.nextInt();
+        System.out.println("请输入年龄：");
+        int age = myScanner.nextInt();
+        if(month >= 4 && month <= 10){
+            if(age >=18 && age <=60){
+                System.out.println("您为成人，票价为60");
+            }else if(age < 18){
+                System.out.println("您为儿童，票价为30");
+            }else if(age > 60){
+                System.out.println("您为老人，票价为20");
+            }
+        }else if(month >= 1 && month <= 3 || month >= 11 && month <= 12){
+            if(age >=18 && age <= 60){
+                System.out.println("您为成人，票价为40");
+            }else if(age < 18){
+                System.out.println("您为儿童，票价为20");
+            }else if(age > 60){
+                System.out.println("您为老人，票价为20");
+            }
+        }else{
+            System.out.println("输入的月份有误,请重新输入1-12的数字");
+        }
     }
 }
