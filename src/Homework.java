@@ -155,3 +155,39 @@ class Homework20261217b{
         }
     }
 }
+
+class Homework20261220{
+    public static void main(String[] args){
+        System.out.println("=====第一题=====");//打印一个提示语句
+        //使用数组存入大写的A-Z，并用循环输出出来
+        char[] ch = new char[26];
+        ch[0] = 'A';
+        for(int i = 1;i<ch.length;i++){
+            ch[i] = (char)(ch[i-1] + 1);
+        }
+        /*
+        for(int i = 1;i<ch.length;i++){
+            ch[i] = (char)('A' + i);
+        }代码可以优化成这样
+         */
+        for(int i = 0;i < ch.length;i++){
+            System.out.print(ch[i] + " ");//打印一个空字符数据排列更美观
+        }
+
+        System.out.println("\n" + "=====第二题=====");//打印一个提示语句
+        //使用数组存入5个数，找出最大值和最大值的下标
+        int[] arr = new int[]{4,-1,9,10,23};
+        int max = arr[0];//假定第一个元素就是最大值
+        int maxi = 0;//假定第一个元素的下标就是最大值的下标
+        for(int i = 1;i < arr.length;i++){
+            if(arr[i] > max){//如果最大值小于数组中的值
+                max = arr[i];//重新定义最大值
+                maxi = i;
+            }
+        }
+        System.out.println("数组中最大值是"+ max +"，他的下标是"+ maxi);
+
+
+
+    }
+}

@@ -268,3 +268,291 @@ class BitOperator{
     }
 
 }
+
+class Array{
+    public static void main(String[] args){
+        //它们的体重分别是3kg,5kg,1kg,3.4kg,2kg,50kg
+        //请问这六只鸡的总体重是多少?平均体重是多少?
+        //用数组解决
+        /*
+        使用方式1-动态初始化
+            数组的定义数据类型 数组名[]=new 数据类型[大小]
+            int a[]=new int[5];//创建了一个数组，名字a,存放5个int
+        使用方式2-动态初始化(用于先声明一个数组，当满足某个条件之后再分配内存空间)
+            1.先声明数组int a[];或者int[]a;
+            语法:数据类型 数组名[];也可以数据类型[] 数组名;
+            2.创建数组
+            语法:数组名=new 数据类型[]大小;
+            a=new int[10];
+        使用方式3-静态初始化
+            初始化数组
+            语法:数据类型数组名[]={元素值,元素值...}
+            int a[]={2,5,6,7,8,89,90,34,56},如果知道数组有多少元素，具体值
+         */
+        double[] hens = {3, 5, 1, 3.4, 2, 50};
+        double totalWeight = 0;
+        for(int i = 0;i < hens.length; i++){
+            totalWeight += hens[i];
+            System.out.println("第"+(i+1)+"只鸡的体重是"+hens[i]+"kg");
+        }
+        System.out.println("总体重是" + totalWeight + "kg" + "平均体重是" +
+                totalWeight / hens.length + "kg");
+
+    }
+}
+
+class Array02{
+    //用数组循环输入值并循环输出值
+    public static void main(String[] args){
+        double[] scores = new double[5];//定义了一个新数组
+        //double[] scores;//声明一个数组
+        //scores = new double[5];//创建数组(创建数组的第二个用法)
+        Scanner myScanner = new Scanner(System.in);//创建一个Scanner对象
+        for(int i = 0;i < scores.length; i++){
+            System.out.println("请输入第" + (i+1) + "个元素的值");
+            scores[i] = myScanner.nextDouble();
+        }//循环输入元素的值
+        for(int i = 0;i < scores.length; i++){
+            System.out.println("第" + (i+1) + "个元素的值" + "是" + scores[i]);
+        }//循环输出元素的值
+    }
+}
+
+class ArrayDetail{
+    public static void main(String[] args){
+    /*
+    1.数组是多个相同类型数据的组合，实现对这些数据的统一管理
+    2.数组中的元素可以是任何数据类型，包括基本类型和引用类型，但是不能混用。
+    3.数组创建后如果没有赋值，有默认值int0, short 0, byte 0, long 0,
+    float 0.0,double 0.0, char \u0000,boolean false, String null
+    4.使用数组的步骤1.声明数组并开辟空间2给数组各个元素赋值3使用数组
+    5.数组的下标是从0开始的。
+    6.数组下标必须在指定范围内使用，int [] arr=new int[5];则有效下标为 0-4
+    否则报:下标越界异常，比如
+    数组属引用类型，数组型数据是对象(object)
+     */
+        //int[] a ={1,2,3.0,4,14,"abc"};//错误，数组元素类型必须相同
+        short arr1[];
+        arr1 = new short[5];
+        for(int i = 0;i < arr1.length;i++){
+            System.out.println(arr1[i]);
+        }
+        char arr2[];
+        arr2 = new char[5];
+        for(int i = 0;i < arr2.length;i++){
+            System.out.println(arr2[i]);
+        }
+    }
+}
+
+class ArrayCopy{
+    //演示如何实现数组拷贝，以及数组拷贝的本质
+    public static void main(String[] args){
+    int[] arr1 = new int[]{10,20,30};//创建一个数组arr1
+    int[] arr2 = new int[arr1.length];//开辟一个新的内存空间给arr2，也就是一个新的地址
+    for(int i = 0;i < arr1.length;i++){
+        arr2[i] = arr1[i];
+    }//将arr1的值完全复制到arr2这个数组里面去
+    arr2[0] = 100;//修改arr2的第一个元素的值，演示是否受影响
+    System.out.println("====arr2=====");
+    for(int i = 0;i < arr1.length;i++){
+        System.out.println(arr1[i]);
+        }//输出arr1的值
+
+    System.out.println("====arr2=====");
+    for(int i = 0;i < arr2.length;i++){
+            System.out.println(arr2[i]);
+        }//输出arr2的值
+    }
+}
+
+class ArrayReverse{
+    //演示如何实现数组反转
+    //第一种是利用中间变量实现在同一个数组内反转
+    //第二种方法是重新创建一个数组，然后逆序遍历原数组，顺序赋值给新数组（定义一个i，一个j）
+    //最后将新数组的地址赋给原数组
+    //那么原数组会被垃圾回收机制给处理掉
+    public static void main(String[] args){
+    int[] arr1 = new int[]{10,20,30,40,50,60};
+    int temp = 0;//创建临时变量当中间商
+    int len = arr1.length;//获取数组的长度
+    for(int i = 0; i < len / 2; i++){//循环遍历数组
+        temp = arr1[len - 1 - i];
+        arr1[len - 1 - i] = arr1[i];
+        arr1[i] = temp;
+    }//用临时变量交换首位两个值
+        System.out.println("=====反转后的数组为=======");
+    for(int i = 0; i < len; i++){
+        System.out.print(arr1[i] + "\t");
+    }
+    }
+}
+
+class ArrayAdd{
+    //演示实现数组扩容
+    //利用创建一个新的数组来实现数组扩容，将原数组的元素复制到新数组中，最后将新数组的地址赋给原数组
+    //最后将新数组的地址赋给原数组，旧数组被垃圾回收机制处理掉
+    public static void main(String[] args){
+    int[] arr = new int[]{1,2,3};
+    int[] arrAdd = new int[arr.length + 1];
+
+    for(int i = 0;i < arr.length; i++){
+        arrAdd[i] = arr[i];
+    }
+    arrAdd[arrAdd.length - 1] = 4;
+    arr = arrAdd;//将新的数组的地址给原来的数组，旧数组丢弃
+    System.out.println("=====添加元素后的数组为=======");
+    for(int i = 0; i < arr.length; i++){
+        System.out.print(arr[i] + "\t");
+    }
+    }
+}
+
+class ArrayAdd02{
+    //连续数组扩容，但是每次只能扩一位
+    public static void main(String[] args){
+        int[] arr = new int[]{1,2,3};
+        Scanner myScanner = new Scanner(System.in);
+
+        while(true) {
+            System.out.println("=====是否在数组种添加新元素（y/n）=======");
+            if (!myScanner.hasNext("y") && !myScanner.hasNext("n")) {
+                myScanner.next();
+                System.out.println("输入错误，请重新输入(y/n)");
+                continue;
+            }//判断下一个输入的是否是y/n
+            char chance = myScanner.next().charAt(0);//接收是否要添加的字符
+            if(chance == 'n'){
+                break;
+            }//如果不继续添加，那么退出
+            System.out.println("请输入要添加的数字");
+            int newnum = myScanner.nextInt();//接收要添加的新的数字
+
+            int[] arrAdd = new int[arr.length + 1];//定义新数组长度是旧数组的长度加1
+
+            for (int i = 0; i < arr.length; i++) {
+                arrAdd[i] = arr[i];
+            }
+            arrAdd[arrAdd.length - 1] = newnum;
+            arr = arrAdd;//将新的数组的地址给原来的数组，旧数组丢弃
+            System.out.println("=====扩容后的数组为=======");
+            for (int i = 0; i < arr.length; i++) {
+                System.out.print(arr[i] + "\t");
+            }
+            System.out.println();
+        }
+        myScanner.close();
+    }
+}
+
+class ArrayReduce{
+    //删除数组中指定索引的元素
+    public static void main(String[] args){
+        int[] arr = new int[]{1,2,3};
+        Scanner myScanner = new Scanner(System.in);
+
+        while(true) {
+            System.out.println("=====是否在数组种删除元素（y/n）=======");
+            if (!myScanner.hasNext("y") && !myScanner.hasNext("n")) {
+                myScanner.next();
+                System.out.println("输入错误，请重新输入(y/n)");
+                continue;
+            }//判断下一个输入的是否是y/n
+            char chance = myScanner.next().charAt(0);//接收是否要删除的字符
+            if(chance == 'n'){
+                break;
+            }//如果不继续添加，那么退出
+            if(arr.length == 1){
+                System.out.println("数组只剩下一个元素，无法删除");
+                break;
+            }
+            System.out.println("请输入要删除第几个数字");
+            int index = myScanner.nextInt();//接收要删除的数字的索引 Index - 1
+            if(index < 1 || index > arr.length){
+                System.out.println("输入的索引超出了数组的范围,请重新输入");
+                continue;
+            }
+            int[] arrRed = new int[arr.length - 1];//定义新数组长度是旧数组的长度减1
+
+            for (int i = 0; i < index - 1; i++) {
+                arrRed[i] = arr[i];
+            }
+            for (int i = index; i < arr.length; i++) {
+                arrRed[i-1] = arr[i];
+            }
+            arr = arrRed;//将新的数组的地址给原来的数组，旧数组丢弃
+            System.out.println("======缩减后的数组为=======");
+            for (int i = 0; i < arr.length; i++) {
+                System.out.print(arr[i] + "\t");
+            }
+            System.out.println();
+        }
+        myScanner.close();
+
+    }
+}
+
+class BubbleSort{
+    //演示冒泡排序（编程思路很重要）
+    //第一次遍历将最大的数字放在最后面
+    //第二次遍历将第二大的数字放在倒数第二个位置，并且需要遍历的次数减1
+    //第三次遍历将第三大的数字放在倒数第三个位置，并且需要遍历的次数减1
+    //直到遍历（数组长度 - 1）这么多次，即可排列好数组
+    public static void main(String[] args){
+    int[] arr = new int[]{13,21,79,11,144};
+
+    int temp = 0;
+    for(int j = arr.length - 1; j > 0;j--) {
+        int count = 0;//记录交换的次数，如果一次遍历一次都没有交换，那么说明数组已经有序了
+        for (int i = 0; i < j; i++) {
+            if (arr[i] > arr[i + 1]) {
+                temp = arr[i];
+                arr[i] = arr[i + 1];
+                arr[i + 1] = temp;
+                count++;
+            }
+        }
+        if(count == 0){
+            System.out.println("数组已经有序");
+            break;
+        }//如果数组提前有序，那么直接退出
+        System.out.println("第" + (arr.length - j) + "次遍历后的数组为:");
+        for(int i = 0;i < arr.length;i++){
+            System.out.print(arr[i] + "\t");
+        }
+        System.out.println();//打印每次遍历后的数组
+    }//冒泡排序，每一轮将最大的数字冒泡到数组的末尾
+    System.out.println("从小到大排序后的数组为:");
+    for(int i = 0;i < arr.length;i++){
+        System.out.print(arr[i] + "\t");
+    }//输出排序后的数组
+
+    }
+}
+
+class SeqSearch{
+    //演示顺序查找（编程思路很重要），特别是定义一个变量来记录要查找的元素的索引，从而判断是否找到了
+    public static void main(String[] args){
+        String[] names = {"白眉鹰王","金毛狮王","紫衫龙王","青翼蝠王"};
+        Scanner myScanner = new Scanner(System.in);
+        while(true) {
+            System.out.println("请输入要查找的英雄名称（输入q退出）：");
+            String name = myScanner.next();
+            if (name.equals("q")) {
+                break;
+            }//输入q退出
+            int index = -1;//这个编程思想很重要，这个变量记录要查找的元素的索引，如果找不到，则返回-1
+            for (int i = 0; i < names.length; i++) {
+                if (name.equals(names[i])){
+                    System.out.println("恭喜你，找到了" + name + "，索引为:" + i);
+                    index = i;//记录要查找的元素的索引
+                    break;
+                }
+            }//遍历寻找一边是否有该元素
+            if (index == -1) {
+                System.out.println("sorry~，没有找到该英雄");
+                continue;
+            }
+        }
+    }
+}

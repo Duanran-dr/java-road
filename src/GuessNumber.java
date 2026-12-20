@@ -10,6 +10,7 @@ public class GuessNumber {
         System.out.println("我已经生成了一个1~100的数字，来猜猜看吧");
 
         int count = 0;
+        int chance = 5;
         while(true){
             System.out.print("请输入一个你猜的数字：");//打印之后不换行
 
@@ -27,7 +28,6 @@ public class GuessNumber {
             }//判断输入是否在1~100之间
 
             count++;//每猜一次便计数一次
-
             if(number > guess) {
                 System.out.println("你猜的数字偏小");
             } else if(number < guess) {
@@ -35,6 +35,13 @@ public class GuessNumber {
             } else {
                 System.out.println("恭喜你，猜对了!" + "目标数字就是" + number + "你总共猜了" + count + "次");
                 break;//猜对了就退出循环.break应该在循环里面
+            }
+
+            if(count >= chance){
+                System.out.println("你已经猜了5次了，游戏结束！" + "目标数字就是" + number);
+                break;
+            }else {
+                System.out.println("你还有" + (chance - count) + "次机会");
             }
         }
         scanner.close();//关闭scanner对象
