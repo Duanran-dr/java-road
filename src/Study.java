@@ -556,3 +556,80 @@ class SeqSearch{
         }
     }
 }
+
+class TwoDimensionalArray01{
+    //演示二维数组,二维数组快速入门
+    public static void main(String[] args){
+        int[][] arr = new int[][]{{1,2,3,0,0,0},{4,0,5,0,0,6},{7,8,9,0,0,0}};
+        /*
+        1 2 3 0 0 0
+        4 0 5 0 0 6
+        7 8 9 0 0 0
+        arr.length表示二维数组中有多少个元素，也就是二维数组中有多少个一维数组，也就是二维数组的行数
+        arr[i].length表示二维数组中第i+1个一维数组的长度，也就是第i+1行有多少个元素 因为是从0开始，所以是i+1
+         */
+        for(int i = 0;i < arr.length;i++){
+            for(int j = 0;j < arr[i].length;j++){
+                System.out.print(arr[i][j] + "\t");
+            }
+            System.out.println();
+        }
+    }
+}
+
+class TwoDimensionalArray02{
+    /*
+    1.二维数组的动态初始化
+    重点：二维数组在内存中的存在形式是先在栈中创建一个地址指向堆中空间，堆中空间中存储的是每个一维数组的地址
+    然后每一个一维数组的地址指向堆中的一个一维数组，堆中的每个一维数组存储的是元素的值
+    2.二维数组的动态初始化第二种
+    先声明，在开辟空间
+    int[][] arr;
+    arr = new int[2][3];
+    3.二维数组的动态初始化，列数不确定
+    实际上就是二维数组中的每一个一维数组他们的元素个数可以是不一样的，所以列数可以不确定
+    int[][] arr = new [3][];//初始化一个3行的二维数组，但每行的列数不确定
+    for(int i = 0; i < arr.length; i++){//遍历每一个arr数组
+        arr[i] = new int[i+1];//为每一个一维数组开辟空间
+        //如果没有重新给一维数组开辟空间，那么arr[i]就是null
+        //遍历一遍数组，给每一个元素赋值
+        for(int j = 0;j < arr[i].length;j++){
+        arr[i][j] = i + 1;//赋值
+        }
+        System.out.println("=====arr的数据=====");
+    for(int i = 0; i < arr.length;i++){//遍历每一行打印arr的数据
+        for(int j = 0; j < arr[i].length;j++){//打印每一个一维数组的数据
+            System.out.print(arr[i][j] + " ");
+        }
+        System.out.println();
+    }
+    }
+    4.二维数组的静态初始化
+    int[][] arr = new int[][]{{1,2,3},{4,5,6}};
+     */
+    public static void main(String[] args){
+        int[][] arr = new int[3][4];//初始化一个3行4列的二维数组
+        for(int i = 0;i < arr.length;i++){//遍历有多少个一维数组
+            for(int j = 0;j < arr[i].length;j++){//遍历每个单独的一维数组
+                System.out.print(arr[i][j] + "\t");
+            }
+            System.out.println();//换行
+        }
+    }
+
+}
+
+class TwoDimensionalArray03{
+    //遍历一个数组，并求出他的和
+    public static void main(String[] args){
+    int[][] arr = new int[][]{{4,6},{1,4,5,7},{-2}};
+
+    int sum = 0;
+    for(int i = 0; i < arr.length; i++){
+        for(int j = 0;j < arr[i].length;j++){
+            sum += arr[i][j];
+        }
+    }
+    System.out.println("数组元素的和为:" + sum);
+    }
+}

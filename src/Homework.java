@@ -191,3 +191,86 @@ class Homework20261220{
 
     }
 }
+
+class Homework20261221{
+    //输出一个10行的杨辉三角
+    //每一行的数字个数和行数相等，这是创建数组的时候就要考虑到的
+    public static void main(String[] args){
+        Scanner myScanner = new Scanner(System.in);
+        System.out.println("请输入行数：");
+        int row = myScanner.nextInt();//输入选择打印一个多少行的杨辉三角
+        int[][] yangHui = new int[row][];
+        for(int i = 0; i < yangHui.length; i++){
+            yangHui[i] = new int[i + 1];
+            yangHui[i][0] = 1;
+            yangHui[i][yangHui[i].length - 1] = 1;
+            for(int j = 0; j < yangHui[i].length; j++){
+                //if(j == 0 || j == yangHui[i].length - 1)
+                //yangHui[i][j] = 1;
+                if(j > 0 && j < yangHui[i].length - 1){
+                    yangHui[i][j] = yangHui[i - 1][j - 1] + yangHui[i - 1][j];
+                }
+            }
+        }//创建杨辉三角
+        System.out.println("====="+ row +"行杨辉三角=====");
+        for(int i = 0; i < yangHui.length; i++){
+            /*for(int k = 0; k < yangHui.length - i; k++){
+                System.out.print(" ");
+            }//打印空格,但是打印行数多了容易对不齐
+            */
+            for(int j = 0; j < yangHui[i].length; j++){
+                System.out.print(yangHui[i][j] + " ");
+            }//打印数字
+            System.out.println();//打印完一行后换行
+        }//打印杨辉三角
+    }
+}
+
+class Homework20261221important{
+    //实现在一个有序数组中插入一个数字，并且数组仍有序，当中有一个方法很牛
+    public static void main(String[] args){
+        int[] arr = new int[]{10,12,45,90};//先创建一个有序的数组
+        int[] arrAdd = new int[arr.length + 1];
+        Scanner myScanner = new Scanner(System.in);
+        System.out.println("请输入要插入的数：");
+        int num = myScanner.nextInt();//接收要插入的数
+        int index = 0;//找到num所对应的下标，index要定义为0
+        for(int i = 0; i < arr.length; i++){
+            if(num >= arr[i]){//其实可以判断num <= arr[i]来优化更好
+                index = i + 1;
+            }//如果没有经过if语句，index就还是0，则num比数组中的所有元素都小，放在数组的开头
+        }//找到num所对应的下标
+        for(int i = 0; i < arrAdd.length; i++){
+            if(i < index){
+                arrAdd[i] = arr[i];
+            }else if(i == index){
+                arrAdd[index] = num;
+            }else{
+                arrAdd[i] = arr[i - 1];
+            }
+            /*
+            //代码可以优化，有一个很牛的跳过需要插入的那个索引的值的方法
+            for(int i = 0; i < arrAdd.length; i++){
+                if(i == index){
+                    arrAdd[i] = num;
+                    continue;
+                }
+                arrAdd[i] = arr[i - 1];
+            }
+            还有一个一步到位的方法,很牛：
+            for(int i = 0,j = 0;i < arrAdd.length; i++){
+                if(i != index){
+                    arrAdd[i] = arr[j];
+                    j++;
+                }else{
+                    arrAdd[i] = num;
+                }//i表示新数组的索引，j表示原数组的索引，i是一直要变的，j只会在i != index时变,很巧妙
+            }//直接实现了插入数字并保持数组有序，需要仔细理一下，很牛，这就是编程思想
+             */
+        }
+        arr = arrAdd;
+        for(int i = 0; i < arr.length; i++){
+            System.out.print(arr[i] + " ");
+        }//打印新数组
+    }
+}
