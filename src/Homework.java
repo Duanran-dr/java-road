@@ -274,3 +274,46 @@ class Homework20261221important{
         }//打印新数组
     }
 }
+
+class Homework20261223{
+    public static void main(String[] args){
+        AA a = new AA();
+        if(a.isOdd(1)){//这样使用返回的布尔值以后会看到很多
+            System.out.println("是奇数");
+        }else{
+            System.out.println("是偶数");
+        }//调用isOdd方法判断一个数是奇数还是偶数
+        a.printString(4,4,"#");//调用printString方法打印字符
+    }
+}
+
+
+class AA{
+    //编写类AA，有一个方法:判断一个数是奇数odd还是偶数，返回boolean
+    //思路：
+    /*
+    1.方法的返回类型：boolean
+    2.方法的名字：isOdd
+    3.方法的形参：(int num)
+    4.方法体：判断num是奇数还是偶数，返回结果
+     */
+    public boolean isOdd(int num){
+        if(num % 2 != 0){
+            return true;
+        }else{
+            return false;
+        }
+        //可以用三元运算符
+        //num % 2 != 0 ? true : false;
+    }
+
+    //根据行、列、字符打印对应行数和列数的字符，比如:行:4，列:4，字符#，则打印相应的效果
+    public void printString(int hang,int lie,String str){
+        for(int i = 0; i < hang; i++){
+            for(int j = 0;j < lie; j++){
+                System.out.print(str);
+            }
+            System.out.println();
+        }
+    }
+}
