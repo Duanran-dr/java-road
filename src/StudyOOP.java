@@ -238,6 +238,9 @@ class MethodParameterPassingMechanism{
         System.out.println("main中的p.age = " + p.age);//应该是=20000才对,
         //如果方法中p = null呢？不会改变main中的p.age，因为p只是对象的引用，改变的是引用，不是对象本身
 
+        //验证一下克隆对一个新的person是否成功了
+        Person p2 = obj.copyPerson(p);
+        System.out.println("p2的年龄是：" + p2.age + ", 姓名是：" + p2.name);//应该输出20000和jack
     }
 }
 
@@ -274,4 +277,142 @@ class AAA{
         //p.name = "Tom";
         //p.age = 20;
     }
+    //演示克隆一个对象
+    /*
+    编写一个方法copyPerson，可以复制一个Person对象，返回复制的对象。
+    注意要求得到新对象和原来的对象是两个独立的对象，只是他们的属性相同
+    编写方法的思路：
+    1.方法的返回类型：person
+    2.方法的对象名字：copyPerson
+    3.方法的形参：(Person p)
+    4.方法体：创建一个新对象，并复制属性，返回即可
+     */
+    public Person copyPerson(Person p){
+        Person p2 = new Person();
+        p2.name = p.name;
+        p2.age = p.age;
+        return p2;
+    }
+    //演示递归的实现
+    //递归打印
+    public void test300(int n){
+        if(n > 2){
+            test300(n - 1);//递归开始
+        }
+        System.out.println("n = " + n);
+    }
+    //演示递归实现阶乘
+    public int factorial(int n){
+        if(n == 1){
+            return 1;
+        }else {
+            return n * factorial(n - 1);
+        }
+    }
+    //演示递归实现斐波那契数列
+    public int fibonacci(int n) {
+        if (n >= 1) {
+            if (n == 1 || n == 2) {
+                return 1;
+            } else {
+                return fibonacci(n - 1) + fibonacci(n - 2);
+            }
+        }else{
+            System.out.println("请输入n >= 1的数！");
+            return -1;
+        }
+    }
+
+    public int MonkeyEatProblem(int day) {
+        /*
+        猴子一天吃一半的桃子加一个，第十天还没吃发现只有1个了，求在第十天之前有多少个桃子？
+        第十天：1个
+        第九天：(第十天+1)*2=4
+        第八天：(第九天+1)*2=10
+        第七天：(第八天+1)*2=22
+         */
+        if(day == 10){//到第10天时MonkeyEatProblem(10)=1，递归结束
+            return 1;
+        }else if(day >= 1 && day <=10){
+            return (MonkeyEatProblem(day + 1) + 1) * 2;//前一天的桃子等于后一天的桃子+1再总体乘2
+        }else{
+            System.out.println("请输入1-10的天数！");
+            return -1;
+        }
+    }
+}
+
+class Recursion01{
+    //演示递归的使用及原理
+    /*
+    递归的重要规则：
+    1.执行一个方法时，就创建一个新的受保护的独立空间(栈空间)
+    2.方法的局部变量是独立的，不会相互影响，比如n变量
+    3.如果方法中使用的是引用类型变量(比如数组，对象)，就会共享该引用类型的数据
+    4.递归必须向退出递归的条件逼近，否则就是无限递归,出现StackOverflowError, 死龟了:)
+    5.当一个方法执行完毕，或者遇到return，就会返回，遵守谁调用，就
+      将结果返回给谁，同时当方法执行完毕或者返回时，该方法也就执行完毕。
+     */
+    public static void main(String[] args) {
+        AAA t = new AAA();
+        //递归打印
+        t.test300(4);//应该输出2,3,4
+        //递归实现阶乘
+        int res = t.factorial(5);
+        System.out.println("5的阶乘是：" + res);
+    }
+}
+
+class Recursion02{
+    //调用方法，计算出第n个斐波那契数的值
+    public static void main(String[] args) {
+        AAA t = new AAA();
+        int n = 7;
+        int res = t.fibonacci(n);//调用斐波那契计算的方法
+        if(res != -1)
+            System.out.println("第" + n + "个斐波那契数是：" + res);//输出结果
+
+        //猴子吃桃问题
+        int day = 5;
+        int peach = t.MonkeyEatProblem(day);
+        if(peach != -1)
+            System.out.println("猴子吃桃问题，第" + day + "天有：" + peach + "个桃子");
+        }
+    }
+
+class overload {
+    //重载的定义:关键区别在于形参列表，其他的比如说返回类型，和形参变量名改变都是不算方法重载
+    /*
+    同一个类中，多个同名方法是允许存在的，但是形参列表必须不一样
+    举个例子:System.out.println()中，方法println()的形参列表中可以实int double string等等
+    1.形参个数不一样
+    2.形参类型不一样
+    3.形参顺序不一样
+     */
+    public static void main(String[] args) {
+        int result = calculate(1, 2);
+        System.out.println("Result: " + result);
+        int result2 = calculate(1, 2, 3);
+        System.out.println("Result: " + result2);
+        double result3 = calculate(1.5, 2.5);
+        System.out.println("Result: " + result3);
+    }
+
+    //构建同名方法
+    public static int calculate(int a, int b) {
+        return a + b;
+    }
+    public static int calculate(int a, int b, int c) {
+        return a + b + c;
+    }
+    public static double calculate(double a, double b) {
+        return a + b;
+    }
+    public static double calculate(int a, double b) {
+        return a + b;
+    }
+    public static double calculate(double a, int b) {
+        return a + b;
+    }
+
 }
