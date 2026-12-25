@@ -380,7 +380,7 @@ class Recursion02{
         }
     }
 
-class overload {
+class Overload {
     //重载的定义:关键区别在于形参列表，其他的比如说返回类型，和形参变量名改变都是不算方法重载
     /*
     同一个类中，多个同名方法是允许存在的，但是形参列表必须不一样
@@ -416,3 +416,176 @@ class overload {
     }
 
 }
+
+class VarParameter{
+    //演示可变参数的使用
+    public static void main(String[] args){
+    Drmethod d = new Drmethod();
+    int res = d.sum(1,5,16);
+    System.out.println("可变参数的和是: " + res);
+    }
+}
+
+class Drmethod{
+    //实现两个数的和，3个数的和，4个数的和...
+    //可以使用方法重载
+    /*
+    public int sum(int n1,int n2){//两个数的和
+        return n1 + n2;
+    }
+    public int sum(int n1,int n2,int n3){//三个数的和
+        return n1 + n2 + n3;
+    }
+    public int sum(int n1,int n2,int n3,int n4){//四个数的和
+        return n1 + n2 + n3 + n4;
+    }
+    */
+    //上面的方法名称相同，功能相同，参数个数不相同 --> 可以使用可变参数优化
+    //可以使用可变参数
+    //1.int... 表示接收的是可变参数，类型是int，即可以接收多个int(0-多个)
+    //2.使用可变参数时，可以当作数组来使用，即 nums 可以当成一个数组
+    //3.当作数组使用的话直接遍历求和就行
+    public int sum(int... nums){
+        int res = 0;
+        for(int i = 0; i < nums.length; i++){
+            res += nums[i];
+        }
+        System.out.println("接收的参数个数是: " + nums.length);
+        return res;
+    }
+
+    public void f1(int[]... arr){//似乎是可以传进去二维数组的，
+        System.out.println("一维数组的长度是: " + arr.length);
+        System.out.println("一维数组中元素的个数是: " + arr[0].length);//打印第一个一维数组里元素的个数
+    }
+
+    public String showScore(String names,double... scores){
+        double totalScore = 0;
+        for(int i = 0; i < scores.length; i++){
+            totalScore += scores[i];
+        }
+        return names + "的" + scores.length + "科总分是:" + totalScore;
+    }
+
+}
+
+class VarParameterDetails{
+    //细节1：可变参数的形参可以是0个或者任意多个
+    //细节2：可变参数的实参可以是数组
+    //细节3：可变参数的本质就是数组
+    //细节4：可变类型的参数可以和普通类型的参数一起放在形参列表中，但是可变参数要在最后
+    //细节5：一个形参列表中只能出现一个可变类型的参数
+    public static void main(String[] args) {
+        int[] arr = new int[]{1,3,6};
+        int[][] arr2 = new int[][]{{2,4,5,4},{4,9}};
+        Drmethod d = new Drmethod();
+        d.f1(arr);//传进去一个一维数组
+        //如果是d.f1();这样调用，会报错，因为f1方法的形参是int[]... arr，至少需要传一个int[]数组
+        d.f1(arr2);//传进去一个二维数组
+    }
+}
+
+class VarParameterExercise{
+    public static void main(String[] args) {
+        Drmethod d = new Drmethod();
+        //d.showScore("milan",84,95,73);
+        System.out.println(d.showScore("milan",84,95,73));
+    }
+}
+
+class VarScopeDetails{
+    //作用域细节需要背下来
+    /*
+    作用域中包括有全局变量和局部变量，全局变量一般指属性，局部变量一般指成员方法中创建的变量
+    作用域的注意事项和细节：
+    1.属性和局部变量可以重名，访问时遵循就近原则
+    2.在同一个作用域中，比如在同一个成员方法中，两个局部变量，不能重名。
+    3.属性生命周期较长，伴随着对象的创建而创建，伴随着对象的死亡而死亡。
+      局部变量，生命周期较短，伴随着它的代码块的执行而创建，伴随着代码块的结束而死亡。即在一次方法调用过程中。
+    4.作用域范围不同：全局变量/属性:可以被本类使用，或其他类使用(通过对象调用)
+                    局部变量:只能在本类中对应的方法中使用
+    5.修饰符不同：全局变量/属性可以加修饰符；局部变量不可以加修饰符
+     */
+    public static void main(String[] args) {
+
+    }
+}
+
+class Constructor01{
+    //编写一个main方法，用于测试C类中的构造方法
+    //构造器的作用：用于创建对象的同时，初始化对象的属性
+    public static void main(String[] args){
+        //当我们new一个新的对象的时候，通过构造器指定名字和年龄
+        C c = new C("milan",18);//创建一个新的C类并直接赋予属性的值
+        System.out.println("C的信息如下：");
+        System.out.println("C的名字是：" + c.name + " " + "C的年龄是：" + c.age);
+    }
+}
+
+class ConstructorDetails{
+    /*
+    构造器的细节：
+    1.一个类可以定义多个不同的构造器，即构造器的重载
+    2.构造器名字必须和类名完全相同
+    3.构造器没有返回类型，甚至没有void
+    4.构造器是完成对象的初始化，不是创建对象
+    5.在创建对象的时候，系统自动调用该类的构造方法，完成对象的初始化
+    6.如果程序员没有定义构造器，系统会自动给类生成一个默认无参构造器(也叫默认构造器)，可以通过javap反编译查看
+        默认构造器
+        class Dog{
+
+        }
+      如果是C c = new C();这个()表示调用的是默认构造器
+      //一旦定义了自己的构造器，默认构造器就被覆盖了，就不能再使用默认的无参构造器
+      //除非显式地定义一个无参构造器，即C(){}这样(这点很重要)
+     */
+    public static void main(String[] args){
+        C c = new C("jack",40);//第一个构造器
+        C c1 = new C("milan");//第二个构造器
+        System.out.println("C的信息如下：");
+        System.out.println("C的名字是：" + c.name + " " + "C的年龄是：" + c.age);
+        System.out.println("C1的信息如下：");
+        System.out.println("C1的名字是：" + c1.name + " " + "C1的年龄是：" + c1.age);
+    }
+}
+
+class ConstructorExercise {
+    public static void main(String[] args) {
+        //调用默认构造器和带参构造器分别使用
+        C c1 = new C();//调用默认构造器
+        C c2 = new C("jack", 20);
+        //c1.age = 10;这里注意可以直接在默认构造器中直接赋值
+        System.out.println("C1的姓名是：" + c1.name + " " + "C1的年龄是：" + c1.age);//输出C1的姓名和年龄
+        System.out.println("C2的姓名是：" + c2.name + " " + "C2的年龄是：" + c2.age);//输出C2的姓名和年龄
+    }
+}
+//在创建C对象的时候，就直接指定这个对象的年龄和姓名
+class C{
+    String name;
+    int age;
+    //构造器
+    /*
+    1.构造器的名称必须和类名完全相同
+    2.构造器没有返回类型，甚至没有void
+    3.(String cname,int cage)是构造器的形参列表，和成员方法一样
+     */
+    //第一个构造器
+    public C(String cname,int cage){
+        System.out.println("构造器被调用~~完成对象属性初始化");
+        name = cname;
+        age = cage;
+    }
+    //第二个构造器
+    public C(String cname){//构造器重载，构造器本质上是一个方法，所以当然可以重载
+        System.out.println("构造器被调用~~完成对象属性初始化");
+        name = cname;
+    }
+    //显式定义一下默认构造器
+    public C(){
+        age = 18;//构造器本质上就是为了初始化对象的属性的一个方法，所以这里就能理解为什么可以这样做了
+    }
+}
+
+
+
+
