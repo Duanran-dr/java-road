@@ -586,6 +586,85 @@ class C{
     }
 }
 
+class ThisDetail{
+    //编写一个main方法
+    /*
+    1.this关键字可以用来访问本类的属性(this.属性名)、方法、构造器
+    2.this用于区分当前类的属性和局部变量,this明确访问类中的属性
+    3.访问成员方法的语法:this.方法名(参数列表);
+    4.访问构造器语法:this(参数列表);注意只能在构造器中使用(即只能在构造器中去访问另外一个构造器,必须放在第一个语句)
+    5.this不能在类定义的外部使用，只能在类定义的方法中使用。
+     */
+    public static void main(String[] args) {
+        T1 t = new T1();
+        t.f2();
+        t.f3();
+    }
+}
 
+class T1{
+    String name = "milan";
+    int age = 18;
+    /*
+    访问构造器语法:this(参数列表);
+    注意只能在构造器中使用(即只能在构造器中去访问另外一个构造器)
+    注意：访问构造器的语法：this(参数列表);必须放置在第一条语句
+     */
+    public T1(){
+        //这里去访问T1(String name,int age)
+        this("jack",10);
+        System.out.println("无参构造器被调用");
+    }
+    public T1(String name,int age){
+        System.out.println("T1(String name,int age)构造器被调用");
+    }
+    //细节：this访问成员方法，this.方法名()
+    public void f1(){
+        System.out.println("f1方法被调用");
+    }
+    public void f2(){
+        //调用本类的f1
+        System.out.println("f2方法被调用");
+        //第一种
+        f1();//
+        //第二种
+        this.f1();
+    }
+    public void f3(){
+        String name = "Smith";
+        System.out.println("name=" + name + " age" + age);//通过就近原则访问
+        System.out.println("name=" + this.name + " age" + this.age);//this明确访问属性
+    }
+
+}
+
+class ThisExercise{
+    //this的用法，比较两个人是否相等
+    //谁调用this就指哪个对象的属性
+    //本质上是调用对象的属性与该对象中的比较方法中传入的新对象的属性进行比较
+    public static void main(String[] args) {
+        Person1 p1 = new Person1("jack",18);
+        Person1 p2 = new Person1("milan",18);
+        System.out.println(p1.compareTo(p2));
+    }
+}
+
+class Person1{
+    /*
+    定义Person类，里面有name、age属性，并提供compareTo比较方法，用于判断是否和另一个人相等，
+    提供测试类TestPerson用于测试，名字和年龄完全一样，就返回true，否则返回false
+     */
+    String name;
+    int age;
+    public Person1(String name,int age){//用构造器来初始化属性
+        this.name = name;
+        this.age = age;
+    }
+    //compareTo比较方法
+    public boolean compareTo(Person1 p){
+        //名字和年龄完全一样
+        return this.name.equals(p.name) && this.age == p.age;
+    }
+}
 
 
