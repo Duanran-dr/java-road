@@ -304,7 +304,7 @@ class PassObject{
         for(int i = 1; i <= times; i++){
             //c.radius = i;//不用这个，去重新写个一个set方法设置半径
             c.setRadius(i);//这是一个很重要的思想，每一步有每一步的方法，不要乱
-            System.out.println(c.radius + "\t\t\t" + c.findArea());//这里的c.radius改成(double)i更好,
+            System.out.println((int)i + "\t\t\t" + c.findArea());//这里的c.radius改成(double)i更好,
             // 因为这里的radius是public，如果是private的话好像是不能在类外调用类的属性的
         }
     }
