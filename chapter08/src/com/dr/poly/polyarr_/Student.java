@@ -8,7 +8,10 @@ public class Student extends Person{
         this.score = score;
     }
     public String say() {
-        return "学生" + super.say() + "\t" + "score=" + score;
+        return "学生 " + super.say() + "\t" + " score=" + score;
+    }
+    public void study() {
+        System.out.println("学生" + getName() + "正在学java...");
     }
 
     public double getScore() {
